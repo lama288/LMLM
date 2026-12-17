@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توافقك مع لملم</title>
+<meta name="claude:search" content="لعبة توافق بالعربي: أسئلة اختيارية كثيرة، وكل جواب يضيف تعليقة على عقد، وبالنهاية تطلع نسبة التوافق مع لملم. An Arabic friendship compatibility quiz game with choices, duels and sliders; each answer adds a charm to a necklace and the end shows a match percentage. Glossy cherry velvet and pink jewellery-box look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Rakkas&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#5c0820;--deep:#3d0414;--lit:#8e1237;--pink:#ffc2d3;--pale:#fff0f3;--ink:#4a0619;--hot:#e5164f;--butter:#ffe17d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--pale);font:500 17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rakkas,"Baloo Bhaijaan 2",serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+[hidden]{display:none!important}
+.go{background:var(--butter);color:var(--ink);font-weight:800;font-size:20px;padding:10px 34px;border-radius:99px;box-shadow:0 5px 0 #c98f2b,inset 0 3px 0 #fff6cf;transition:transform .12s,box-shadow .12s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #c98f2b,inset 0 3px 0 #fff6cf}
+.ghost{background:none;border:2px solid var(--pink);color:var(--pale);font-weight:700;padding:8px 24px;border-radius:99px}
+.charm{--a:#ff5c8a;--b:#c20d43;--c:#fff0f3}
+.off{--a:#f3dcd9;--b:#c9a5a6;--c:#fffaf8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#velvet{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{min-height:100%;display:grid}
+.scr{width:100%;max-width:1100px;margin:auto;padding:0 16px 28px;min-height:100%;display:flex;flex-direction:column;align-items:center}
+#snd{position:fixed;top:12px;left:12px;z-index:5;width:48px;height:48px;border-radius:50%;background:var(--deep);display:grid;place-items:center;padding:0}
+#snd svg{width:24px;height:24px}
+#snd[aria-pressed=false] .w{display:none}
+#snd[aria-pressed=true] .x{display:none}
+</style>
+<svg id="velvet" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fold"><stop offset="0" stop-color="#3d0414"/><stop offset=".45" stop-color="#8e1237"/><stop offset="1" stop-color="#4d061a"/></linearGradient></defs>
+<rect width="100" height="100" fill="#5c0820"/>
+<g fill="url(#fold)"><path d="M0 0H9C10 40 7 70 3 100H0Z"/><path d="M8 0H17C17 35 12 60 5 82C8 50 9 25 8 0Z"/><path d="M16 0H25C24 25 18 45 9 62C14 38 17 18 16 0Z"/></g>
+<g fill="url(#fold)" transform="matrix(-1 0 0 1 100 0)"><path d="M0 0H9C10 40 7 70 3 100H0Z"/><path d="M8 0H17C17 35 12 60 5 82C8 50 9 25 8 0Z"/><path d="M16 0H25C24 25 18 45 9 62C14 38 17 18 16 0Z"/></g>
+<path d="M0 92C30 86 70 86 100 92V100H0Z" fill="#3d0414"/>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="pearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f9dfe0"/><stop offset="1" stop-color="#c98f9b"/></radialGradient>
+<symbol id="moon" viewBox="0 0 60 60"><path d="M38 6A25 25 0 1 0 54 40A21 21 0 0 1 38 6Z" fill="var(--a)"/><path d="M17 44A25 25 0 0 0 54 40A23 23 0 0 1 17 44Z" fill="var(--b)"/><path d="M15 33A17 17 0 0 1 25 15" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="20" r="4" fill="var(--c)"/></symbol>
+<symbol id="cup" viewBox="0 0 60 60"><path d="M43 24h5a8 8 0 0 1 0 17h-7" fill="none" stroke="var(--b)" stroke-width="5"/><path d="M8 20H45V36A16 16 0 0 1 29 52H24A16 16 0 0 1 8 36Z" fill="var(--a)"/><path d="M45 28V36A16 16 0 0 1 29 52H24Q40 46 37 20H45Z" fill="var(--b)"/><ellipse cx="26.500" cy="20" rx="18.500" ry="6" fill="var(--c)"/><path d="M26.500 24l-5-4a3 3 0 0 1 5-2a3 3 0 0 1 5 2Z" fill="var(--b)"/><path d="M14 30v7" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="shell" viewBox="0 0 60 60"><path d="M30 52L22 46C6 40 3 26 10 18C13 12 20 12 22 13C25 6 35 6 38 13C42 11 48 13 50 18C57 26 54 40 38 46Z" fill="var(--a)"/><path d="M30 52L38 46C54 40 57 26 50 18C52 32 42 42 30 48Z" fill="var(--b)"/><path d="M30 46V16M27 45L17 20M33 45L43 20" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="fly" viewBox="0 0 60 60"><path d="M29 30C20 4 2 8 5 22C7 32 18 33 29 32C16 34 10 44 17 51C24 55 29 42 30 34Z" fill="var(--a)"/><path d="M31 30C40 4 58 8 55 22C53 32 42 33 31 32C44 34 50 44 43 51C36 55 31 42 30 34Z" fill="var(--b)"/><circle cx="14" cy="20" r="4" fill="var(--c)"/><circle cx="46" cy="20" r="4" fill="var(--c)"/><path d="M30 24V44M30 24L24 14M30 24L36 14" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round"/></symbol>
+<symbol id="mail" viewBox="0 0 60 60"><rect x="5" y="13" width="50" height="36" rx="6" fill="var(--a)"/><path d="M5 45L26 29H34L55 45A6 6 0 0 1 49 49H11A6 6 0 0 1 5 45Z" fill="var(--b)"/><path d="M7 16L30 34L53 16" fill="none" stroke="var(--c)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 42l-7-7a4.500 4.500 0 0 1 7-5a4.500 4.500 0 0 1 7 5Z" fill="var(--c)"/></symbol>
+<symbol id="bow" viewBox="0 0 60 60"><path d="M27 32L14 54L22 51L27 56L32 34L38 56L42 50L50 52L34 32Z" fill="var(--b)"/><path d="M30 26C20 8 5 8 5 18V34C5 44 20 42 30 28Z" fill="var(--a)"/><path d="M30 26C40 8 55 8 55 18V34C55 44 40 42 30 28Z" fill="var(--a)"/><path d="M28 28C20 30 14 29 10 26M32 28C40 30 46 29 50 26" stroke="var(--b)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="24" y="20" width="12" height="15" rx="5" fill="var(--c)"/></symbol>
+<symbol id="key" viewBox="0 0 60 60"><path d="M27 30H34V56H27ZM34 42H44V48H34ZM34 50H41V56H34Z" fill="var(--b)"/><path d="M30 34C14 24 12 8 22 6Q28 5 30 11Q32 5 38 6C48 8 46 24 30 34Z" fill="var(--a)"/><path d="M30 25C23 20 22 14 26 13Q29 13 30 16Q31 13 34 13C38 14 37 20 30 25Z" fill="var(--c)"/></symbol>
+<symbol id="heart" viewBox="0 0 60 60"><path d="M30 54C2 36 2 8 18 8Q27 8 30 17Q33 8 42 8C58 8 58 36 30 54Z" fill="var(--a)"/><path d="M30 54C58 36 58 8 42 8C52 26 40 42 24 49Z" fill="var(--b)"/><path d="M12 25Q12 16 19 15" stroke="var(--c)" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="star" viewBox="0 0 60 60"><path d="M30 5L38 21L55 24L43 37L46 54L30 46L14 54L17 37L5 24L22 21Z" fill="var(--a)" stroke="var(--a)" stroke-width="4" stroke-linejoin="round"/><path d="M30 5L38 21L55 24L43 37L46 54L30 46L30 30Z" fill="var(--b)"/><path d="M16 27L25 25L28 18" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cherry" viewBox="0 0 60 60"><path d="M18 36Q22 18 38 6Q40 22 44 34" fill="none" stroke="var(--c)" stroke-width="3.500"/><path d="M38 6Q52 2 57 13Q45 18 38 6Z" fill="var(--c)"/><circle cx="17" cy="42" r="13" fill="var(--a)"/><circle cx="43" cy="43" r="13" fill="var(--b)"/><path d="M10 41Q11 35 16 34M36 42Q37 36 42 35" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="ice" viewBox="0 0 60 60"><path d="M16 30H44L30 57Z" fill="var(--c)"/><path d="M30 57L44 30H34Z" fill="var(--b)"/><path d="M12 28A18 20 0 0 1 48 28Q48 35 42 34Q38 33 36 36Q33 41 30 36Q27 33 24 36Q20 39 18 34Q12 35 12 28Z" fill="var(--a)"/><path d="M18 24Q19 16 26 14" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="7" r="5" fill="var(--b)"/></symbol>
+<symbol id="note" viewBox="0 0 60 60"><path d="M20 12L50 6V18L20 24Z" fill="var(--b)"/><path d="M22 14V44M48 9V39" stroke="var(--a)" stroke-width="5"/><ellipse cx="16" cy="46" rx="9" ry="8" fill="var(--a)"/><ellipse cx="42" cy="41" rx="9" ry="8" fill="var(--a)"/><path d="M11 45Q12 41 16 41M37 40Q38 36 42 36" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="paw" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="var(--a)"/><path d="M48 13A25 25 0 0 1 13 48A27 27 0 0 0 48 13Z" fill="var(--b)"/><g fill="var(--c)"><path d="M30 29C38 29 43 43 36 44Q30 41 24 44C17 43 22 29 30 29Z"/><ellipse cx="17" cy="28" rx="4" ry="5.500"/><ellipse cx="25" cy="19" rx="4" ry="6"/><ellipse cx="35" cy="19" rx="4" ry="6"/><ellipse cx="43" cy="28" rx="4" ry="5.500"/></g></symbol>
+<symbol id="clock" viewBox="0 0 60 60"><path d="M15 48L10 56M45 48L50 56" stroke="var(--b)" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="13" r="9" fill="var(--b)"/><circle cx="46" cy="13" r="9" fill="var(--b)"/><circle cx="30" cy="33" r="22" fill="var(--a)"/><circle cx="30" cy="33" r="15" fill="var(--c)"/><path d="M30 24V33L37 37" stroke="var(--b)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="plane" viewBox="0 0 60 60"><path d="M55 6L5 27L22 34Z" fill="var(--a)"/><path d="M55 6L22 34L25 53L33 40Z" fill="var(--b)"/><path d="M55 6L30 38L46 48Z" fill="var(--a)"/><path d="M14 27L34 18" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="cam" viewBox="0 0 60 60"><path d="M20 10H40L44 18H16Z" fill="var(--b)"/><rect x="4" y="16" width="52" height="36" rx="8" fill="var(--a)"/><path d="M4 40H56V44A8 8 0 0 1 48 52H12A8 8 0 0 1 4 44Z" fill="var(--b)"/><circle cx="30" cy="34" r="13" fill="var(--c)"/><circle cx="30" cy="34" r="8" fill="var(--b)"/><circle cx="27" cy="31" r="2.500" fill="var(--c)"/><circle cx="48" cy="24" r="3" fill="var(--c)"/></symbol>
+<symbol id="donut" viewBox="0 0 60 60"><circle cx="30" cy="31" r="25" fill="var(--b)"/><path fill-rule="evenodd" d="M30 5A24 24 0 0 1 54 31Q50 40 45 37Q41 46 35 43Q29 52 23 45Q15 47 13 39Q6 39 6 30A24 24 0 0 1 30 5Z" fill="var(--a)"/><circle cx="30" cy="28" r="8" fill="var(--ink)"/><path d="M16 22l4-4M28 12h5M43 19l3 4M15 33l4 2M40 32l3-3M26 41h4" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round"/></symbol>
+<symbol id="gem" viewBox="0 0 60 60"><path d="M16 9H44L56 24L30 54L4 24Z" fill="var(--a)"/><path d="M44 9L56 24L30 54L40 24Z" fill="var(--b)"/><path d="M4 24H56M16 9L20 24L30 54L40 24L44 9" fill="none" stroke="var(--c)" stroke-width="2.500" stroke-linejoin="round"/></symbol>
+<symbol id="rose" viewBox="0 0 60 60"><g fill="var(--a)"><circle cx="30" cy="14" r="11"/><circle cx="46" cy="26" r="11"/><circle cx="14" cy="26" r="11"/></g><g fill="var(--b)"><circle cx="40" cy="44" r="11"/><circle cx="20" cy="44" r="11"/></g><circle cx="30" cy="31" r="9" fill="var(--c)"/><path d="M26 31Q30 36 34 31" stroke="var(--b)" stroke-width="2.500" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="ghost" viewBox="0 0 60 60"><path d="M9 52V28A21 22 0 0 1 51 28V52Q46 57 41 51Q36 46 30 52Q25 57 19 51Q14 47 9 52Z" fill="var(--a)"/><path d="M40 9A21 22 0 0 1 51 28V52Q46 57 41 51Q45 30 40 9Z" fill="var(--b)"/><ellipse cx="22" cy="27" rx="4" ry="5.500" fill="var(--c)"/><ellipse cx="36" cy="27" rx="4" ry="5.500" fill="var(--c)"/><ellipse cx="29" cy="38" rx="4" ry="3" fill="var(--c)"/></symbol>
+<symbol id="phone" viewBox="0 0 60 60"><rect x="15" y="4" width="30" height="52" rx="8" fill="var(--a)"/><path d="M38 4A8 8 0 0 1 45 12V48A8 8 0 0 1 37 56H30Q38 50 38 4Z" fill="var(--b)"/><rect x="20" y="12" width="20" height="32" rx="3" fill="var(--c)"/><path d="M30 37l-8-8a4.500 4.500 0 0 1 8-5a4.500 4.500 0 0 1 8 5Z" fill="var(--b)"/><circle cx="30" cy="50" r="2.500" fill="var(--c)"/></symbol>
+<symbol id="crown" viewBox="0 0 60 60"><path d="M6 18L19 30L30 9L41 30L54 18L49 50H11Z" fill="var(--a)" stroke="var(--a)" stroke-width="3" stroke-linejoin="round"/><path d="M10 41H50L49 51H11Z" fill="var(--b)"/><g fill="var(--c)"><circle cx="30" cy="8" r="5"/><circle cx="6" cy="17" r="4.500"/><circle cx="54" cy="17" r="4.500"/><circle cx="20" cy="46" r="3"/><circle cx="30" cy="46" r="3"/><circle cx="40" cy="46" r="3"/></g></symbol>
+<symbol id="cloud" viewBox="0 0 60 60"><g stroke="var(--b)" stroke-width="5" stroke-linecap="round"><path d="M18 46L15 54M30 46L27 54M42 46L39 54"/></g><path d="M15 43A12 12 0 0 1 13 19A17 17 0 0 1 45 17A13 13 0 0 1 46 43Z" fill="var(--a)"/><path d="M14 22Q18 12 27 12" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="bolt" viewBox="0 0 60 60"><path d="M35 4L10 34H27L23 56L50 24H32Z" fill="var(--a)" stroke="var(--a)" stroke-width="3" stroke-linejoin="round"/><path d="M27 34L23 56L50 24H40Z" fill="var(--b)"/><path d="M19 29L31 14" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="bag" viewBox="0 0 60 60"><path d="M20 22V17A10 10 0 0 1 40 17V22" fill="none" stroke="var(--c)" stroke-width="4"/><path d="M9 20H51L55 54H5Z" fill="var(--a)"/><path d="M43 20H51L55 54H39Z" fill="var(--b)"/><path d="M28 46l-9-9a5 5 0 0 1 9-6a5 5 0 0 1 9 6Z" fill="var(--c)"/></symbol>
+<symbol id="sun" viewBox="0 0 60 60"><g stroke="var(--b)" stroke-width="6" stroke-linecap="round"><path d="M30 4V56M4 30H56M12 12L48 48M48 12L12 48"/></g><circle cx="30" cy="30" r="17" fill="var(--a)"/><path d="M20 28Q21 20 28 19" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="burger" viewBox="0 0 60 60"><path d="M6 28A24 21 0 0 1 54 28Z" fill="var(--a)"/><path d="M4 31H56Q54 39 47 36Q41 33 36 37Q30 41 24 37Q18 33 13 37Q5 39 4 31Z" fill="var(--c)"/><path d="M6 41H54V44A9 9 0 0 1 45 53H15A9 9 0 0 1 6 44Z" fill="var(--b)"/><path d="M20 18h4M31 14h4M38 21h4" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round"/></symbol>
+<symbol id="mag" viewBox="0 0 60 60"><path d="M38 38L53 53" stroke="var(--b)" stroke-width="9" stroke-linecap="round"/><circle cx="25" cy="25" r="20" fill="var(--a)"/><circle cx="25" cy="25" r="13" fill="var(--c)"/><path d="M25 33l-7-7a4 4 0 0 1 7-4a4 4 0 0 1 7 4Z" fill="var(--b)"/></symbol>
+<symbol id="wand" viewBox="0 0 60 60"><path d="M8 54L34 26" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/><path d="M38 4L43 15L55 17L46 26L48 38L38 32L27 38L29 26L20 17L33 15Z" fill="var(--a)" stroke="var(--a)" stroke-width="3" stroke-linejoin="round"/><path d="M38 4L43 15L55 17L46 26L48 38L38 32Z" fill="var(--b)"/><circle cx="11" cy="28" r="3.500" fill="var(--a)"/><circle cx="33" cy="50" r="3.500" fill="var(--a)"/></symbol>
+<symbol id="smile" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="var(--a)"/><path d="M48 13A25 25 0 0 1 13 48A28 28 0 0 0 48 13Z" fill="var(--b)"/><path d="M15 22Q20 15 25 22M35 22Q40 15 45 22" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M15 31H45A15 15 0 0 1 15 31Z" fill="var(--c)"/></symbol>
+</defs></svg>
+
+<button id="snd" aria-pressed="true" aria-label="الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc2d3" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500V14.500H8L13 19V5L8 9.500Z" fill="#ffc2d3"/><path class="w" d="M16.500 9Q18.500 12 16.500 15M19 6.500Q23 12 19 17.500"/><path class="x" d="M17 9.500L22 14.500M22 9.500L17 14.500"/></svg></button>
+
+<main>
+<style>
+#hero{width:100vw;height:min(48vh,400px);min-height:270px;display:block;flex:none}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.600s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#start{text-align:center;gap:18px;justify-content:flex-start}
+#start h1{font-size:clamp(38px,7.500vw,60px);max-width:13em}
+#start p{margin:0;max-width:34em}
+@media(max-width:600px){#start{gap:14px}#hero{height:36vh;min-height:190px;max-height:310px}#start h1{font-size:35px}.name{flex-wrap:nowrap!important}.name input{width:170px}}
+.name{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:700}
+.name input{background:var(--deep);border:2px solid var(--pink);border-radius:99px;min-height:48px;padding:6px 20px;width:200px;text-align:center}
+.name input::placeholder{color:#e0a3b4}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+#draft{background:var(--deep);border-radius:18px;padding:12px 18px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
+#draft button{background:none;text-decoration:underline;text-underline-offset:5px;font-weight:700;color:var(--butter);padding:0 6px}
+</style>
+<section class="scr" id="start">
+<svg id="hero" aria-hidden="true"></svg>
+<h1>جاهز تشوف مدى توافقك مع لملم؟</h1>
+<p><span id="nq">ثلاثين</span> سؤال، وكل جواب يعلّق قطعة على العقد. القطعة اللي تلمع يعني لملم اختارت نفسك.</p>
+<label class="name">وش نناديك؟ <input id="who" maxlength="18" autocomplete="off" placeholder="اسمك"></label>
+<div class="row"><button class="go" id="yes">جاهز، يلا</button><button class="ghost" id="no">لا، خايف</button></div>
+<div id="draft" hidden><span>فيه ١٠ أسئلة جديدة تنتظر إجابات لملم.</span><button id="mine">أنا لملم، بجاوبها</button></div>
+</section>
+
+<style>
+#play{justify-content:center;gap:12px;padding-top:12px}
+#strand{width:100%;max-width:760px;flex:none;overflow:visible}
+.box{width:100%;max-width:760px;background:var(--pink);color:var(--ink);border-radius:34px;padding:clamp(22px,4vw,40px);box-shadow:inset 0 0 0 7px var(--pale),inset 0 0 0 10px var(--hot),0 14px 0 var(--deep);display:grid;gap:20px}
+.box h2{font-size:clamp(29px,5vw,42px);text-align:center}
+#count{margin:0;height:48px;display:flex;align-items:center;font-weight:700;font-size:17px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts button{background:var(--pale);color:var(--ink);font-weight:700;font-size:18px;line-height:1.4;border-radius:20px;padding:14px;min-height:76px;box-shadow:0 5px 0 #e58aa5;position:relative;transition:transform .12s}
+.opts.duel button{min-height:150px;font:400 clamp(25px,4.500vw,34px)/1.25 Rakkas,"Baloo Bhaijaan 2",serif}
+@media(hover:hover){.opts button:enabled:hover{transform:translateY(-3px)}}
+.opts button:disabled{cursor:default;color:#7d4353}
+.opts button.me{background:var(--hot);color:#fff;box-shadow:0 5px 0 #8e0b32}
+.opts button.her{outline:4px solid var(--ink);outline-offset:2px;color:var(--ink)}
+.opts button.me.her{color:#fff}
+.opts small{display:block;font:700 14px/1.4 "Baloo Bhaijaan 2",sans-serif}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){#play{gap:8px;padding:12px 12px 16px;justify-content:flex-start}
+.box{border-radius:26px;padding:20px 18px 14px;gap:14px;margin-block:auto}.box h2{font-size:27px}
+.opts{gap:10px}.opts button{font-size:16px;line-height:1.3;padding:8px;min-height:72px;border-radius:17px}.opts.duel button{min-height:112px;font-size:25px}.opts.n3 button{font-size:21px}
+#say{font-size:17px;gap:8px 14px}#say .go{font-size:18px;padding:8px 24px}}
+.sl{display:grid;gap:10px;justify-items:center}
+.track{position:relative;width:100%;padding:38px 0 6px}
+.sl input{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:0;background:none;display:block;cursor:grab}
+.sl input::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:var(--pale);box-shadow:inset 0 0 0 3px var(--hot)}
+.sl input::-moz-range-track{height:10px;border-radius:9px;background:var(--pale);border:3px solid var(--hot)}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9db8,#e5164f 60%,#a00a38);border:4px solid #fff}
+.sl input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#e5164f;border:4px solid #fff}
+.mark{position:absolute;top:0;transform:translateX(50%);background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:3px 12px}
+.mark::after{content:"";position:absolute;top:100%;left:calc(50% - 7px);border:7px solid transparent;border-top-color:var(--ink)}
+.ends{display:flex;justify-content:space-between;gap:20px;width:100%;font-weight:700}
+.ends span:last-child{text-align:left}
+#say{min-height:56px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:19px}
+#say p{margin:0}
+.pop{transform-box:fill-box;transform-origin:50% 0;animation:pop .7s cubic-bezier(.2,1.700,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(60deg)}}
+</style>
+<section class="scr" id="play" hidden>
+<p id="count"></p>
+<svg id="strand" role="img" aria-label="عقد الإجابات"></svg>
+<div class="box"><h2 id="q" tabindex="-1"></h2><div id="ans"></div><div id="say" aria-live="polite"></div></div>
+</section>
+
+<style>
+#end{gap:20px;padding-top:30px;justify-content:center}
+.final{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;align-items:center;width:100%}
+@media(max-width:700px){.final{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#end{padding-top:22px}.final{gap:16px}#ring{max-width:290px!important}.verdict{text-align:center}.verdict .two{text-align:right}}
+a.go,a.ghost{text-decoration:none;min-height:48px;display:inline-flex;align-items:center}.to{font-size:15px}.to a{color:var(--butter);font-weight:700}
+#end .ghost{padding:8px 18px}
+#ring{width:100%;max-width:430px;margin:auto;overflow:visible}
+#ring text{font-family:Rakkas,serif;fill:var(--pale)}
+.verdict{display:grid;gap:14px}
+.verdict h2{font-size:clamp(34px,6vw,50px)}
+.verdict p{margin:0}
+.two{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.two li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;line-height:1.4}
+.two svg{width:38px;height:38px}
+.two b{display:block}
+.two span{color:var(--pink);font-size:15px}
+details{width:100%;background:var(--deep);border-radius:22px;padding:6px 20px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+summary::after{content:"+";margin-inline-start:auto;font-size:26px;color:var(--butter)}
+details[open] summary::after{content:"−"}
+details ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px 30px;padding-bottom:16px}
+.fall{position:fixed;top:-60px;width:36px;height:36px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(400deg)}}
+@media (prefers-reduced-motion:reduce){.fall{display:none}}
+#code{background:var(--deep);border:2px dashed var(--pink);border-radius:18px;padding:16px;font:700 19px/1.5 monospace;direction:ltr;text-align:center;overflow-wrap:anywhere;user-select:all;width:100%;max-width:560px}
+#saved{justify-content:center;gap:20px;text-align:center}
+#saved h2{font-size:clamp(34px,6vw,50px)}
+#saved p{margin:0;max-width:34em}
+</style>
+<section class="scr" id="end" hidden>
+<div class="final">
+<svg id="ring" viewBox="0 0 400 400" role="img"></svg>
+<div class="verdict"><h2 id="tier" tabindex="-1"></h2><p id="why"></p><div class="row"><a class="go" id="gm" target="_blank" rel="noopener">أرسلها لإيميل لملم</a><a class="ghost" id="wa" target="_blank" rel="noopener">واتساب</a><button class="ghost" id="copy">انسخها</button><button class="ghost" id="again">العب مرة ثانية</button></div><p class="to">ما فتح الإيميل؟ انسخها وأرسلها إلى <a id="ml" href="mailto:lamaa20144@gmail.com"><bdi>lamaa20144@gmail.com</bdi></a></p><ul class="two" id="hi"></ul></div>
+</div>
+<details><summary>كل الإجابات جنب بعض</summary><ul class="two" id="all"></ul></details>
+</section>
+<section class="scr" id="saved" hidden>
+<h2 tabindex="-1">عقدك جاهز يا لملم</h2>
+<p>انسخي الكود وأرسليه لكلود في المحادثة عشان يثبّت إجاباتك للكل. على جهازك هذا تقدرين تجربين اللعبة فيها من الحين.</p>
+<div id="code"></div>
+<div class="row"><button class="go" id="ccopy">انسخ الكود</button><button class="ghost" id="home">جرّبي اللعبة</button></div>
+</section>
+</main>
+
+<script>
+{
+/* إجابة لملم في k: رقم الخيار من 0 (أو قائمة خيارات)، والسلايدر من 0 إلى 100. سؤال k:null ما يظهر للناس لين ينحط له جواب. */
+const ALL=[
+{i:'moon',k:0,t:'متى تصير بأحلى نسخة منك؟',o:['الصباح مع أول قهوة','العصر وقت الروقان','المغرب لما تبدأ الطلعات','بعد نص الليل والكل نايم']},
+{i:'cup',k:1,t:'وصلنا الكوفي، وش طلبك؟',o:['قهوة سوداء بدون مجاملات','لاتيه أو أي شيء بالحليب','ماتشا، وبدافع عنها','شيء بارد وحلو وعليه كريمة']},
+{i:'shell',k:1,t:'عندنا يوم فاضي، وين نروح؟',o:['البحر','البر']},
+{i:'fly',k:75,t:'كم أنت اجتماعي؟',s:['أنا وبطانيتي','وين الجمعة؟']},
+{i:'mail',k:3,t:'وصلتك رسالة طويلة جدًا، كيف ترد؟',o:['أرد بنفس الطول وأكثر','فويس أربع دقايق','ستيكر يلخّص كل شيء','أقراها وأرد بمخي وأنسى']},
+{i:'bow',k:3,t:'أي هدية تذوّبك؟',o:['شيء مسوّى باليد','شيء لمّحت له من شهور','يوم كامل نعيشه سوا','رسالة مكتوبة لي أنا']},
+{i:'key',k:1,t:'كيف تحب طلعاتك؟',o:['خطة بالدقيقة','نطلع ونشوف']},
+{i:'heart',k:2,t:'زعلت من شخص غالي، وش تسوي؟',o:['أقول له على طول','أسكت وأنتظره يلاحظ','آخذ وقتي وبعدين أتكلم','أنسى السالفة بعد ساعة']},
+{i:'star',k:100,t:'كم دراما تحط وأنت تحكي موقف عادي؟',s:['نشرة أخبار','مسلسل ثلاثين حلقة']},
+{i:'ice',k:0,t:'باقي آخر لقمة بصحنك وأحد طلبها، وش تسوي؟',o:['تفضل، كلها لك','نقسمها بالنص','أطلب لك صحن ثاني','آسف، الصداقة لها حدود']},
+{i:'note',k:[0,2],t:'بالسيارة، مين ماسك الأغاني؟',o:['أنا، وبدون نقاش','أنت، فاجئني','أي شيء قديم نغنيه كلنا','بدون أغاني، نبي سوالف']},
+{i:'paw',k:2,t:'مين يفوز بقلبك؟',o:['القطاوة','الكلاب','ولا واحد']},
+{i:'clock',k:100,t:'موعدنا الساعة ثمان، متى توصل؟',s:['ثمان إلا ربع','توّي بديت ألبس']},
+{i:'plane',k:3,t:'تذكرة ببلاش والطيارة الليلة، وين؟',o:['مدينة كافيهات ومتاحف','جبال وهدوء','جزيرة وما أسوي ولا شيء','مدينة ملاهي وصراخ']},
+{i:'cam',k:3,t:'وش ماخذ أكبر مساحة بألبوم صورك؟',o:['سكرين شوتات ما أرجع لها','أكل وقهوة','ناسي وأحبابي','فلوقات لي']},
+{i:'donut',k:1,t:'آخر الليل وجعت، وش تختار؟',o:['حالي','مالح']},
+{i:'gem',k:[0,2],t:'أي صفة ما تتنازل عنها بصديقك؟',o:['الصراحة','خفة الدم','يحفظ السر','يسأل عني دايم']},
+{i:'rose',k:60,t:'كيف تعبّر عن حبك لناسك؟',s:['تفهمونها من أفعالي','أقولها كل يوم']},
+{i:'ghost',k:0,t:'سهرة فيلم، وش نشغّل؟',o:['رعب والأنوار مطفية','كوميدي ونضحك','رومانسي ونبكي','جريمة ونحلل معه']},
+{i:'phone',k:2,t:'جوالك يدق فجأة، وش تسوي؟',o:['أرد على طول','أطالعه لين يسكت','أرسل: وش بغيت؟','جوالي صامت من سنين']},
+{i:'crown',k:0,t:'وش دورك بالقروب؟',o:['القائد اللي يرتب كل شيء','المهرّج الرسمي','المستشار النفسي','الشبح اللي يقرأ ويسكت']},
+{i:'cloud',k:1,t:'أي جو يشبهك؟',o:['شتاء','صيف']},
+{i:'bolt',k:70,t:'كم أنت عنيد؟',s:['أقتنع بسرعة','أنا الصح دايم']},
+{i:'bag',k:0,t:'ربحت مليون، وش أول شيء تسويه؟',o:['أسافر بكرة','أفرّح أهلي','أستثمره بعقل','أطلب توصيل بدون ما أشوف السعر']},
+{i:'sun',k:1,t:'كيف تصحى من النوم؟',o:['منبه واحد ويكفي','خمس منبهات ورا بعض','أصحى قبل المنبه','لازم أحد يصحيني']},
+{i:'burger',k:0,t:'جوعان الحين، وش نطلب؟',o:['شاورما','برجر']},
+{i:'mag',k:66,t:'كم أنت فضولي؟',s:['ما يخصني','عطني كل التفاصيل']},
+{i:'wand',k:2,t:'لو عندك قوة خارقة، وش تختار؟',o:['أقرأ الأفكار','أختفي','أوقف الوقت','أنتقل لأي مكان بثانية']},
+{i:'smile',k:0,t:'كيف تضحك بالشات؟',o:['ههههههههههه','😂😂😂😂😂','ستيكر يكفي','أضحكتني، بوجه جامد']},
+{i:'cherry',k:0,t:'وش أكثر شيء يقرّبك من أحد؟',o:['نضحك على نفس الأشياء','السوالف العميقة','يوقف معي وقت الحاجة','حتى السكوت معه مريح']}];
+const YES=['نفس الجواب بالضبط!','لملم اختارت نفسك!','أوه، فيه كيمياء هنا.','هذي لمعت!'],NOPE=['لملم لها رأي ثاني.','هنا اختلفتوا، وعادي.','قطعة لؤلؤ، تكمّل العقد برضو.','لملم راحت للجهة الثانية.'];
+const TIERS=[[85,'توأم روح رسمي','لو جلستوا سوا بيخلص الوقت وما تخلص السوالف.'],[65,'كيمياء واضحة','بينكم أشياء كثيرة متشابهة، والباقي يعطي السالفة طعم.'],[45,'نص اتفاق ونص نقاش','تتفقون على الأساسيات وتتهاوشون على التفاصيل.'],[25,'أضداد تتجاذب','مختلفين بأشياء كثير، وهذا بالضبط اللي يخلي السوالف حلوة.'],[0,'كوكبين مختلفين','بس الجيرة حلوة، وفيه أشياء كثير تكتشفونها عن بعض.']];
+const $=i=>document.getElementById(i),N=n=>n.toLocaleString('ar-SA-u-nu-arab'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const PEND=ALL.filter(q=>q.k===null);
+const ok=(q,v)=>Number.isInteger(v)&&v>=0&&v<=(q.s?100:q.o.length-1);
+try{const k=JSON.parse(localStorage.getItem('lamlam-key2'))||{};PEND.forEach(q=>{if(ok(q,k[q.i]))q.k=k[q.i]})}catch{}
+let Q,KEY;
+const load=own=>{Q=own?PEND:ALL.filter(q=>q.k!==null);KEY=Q.map(q=>q.k);$('nq').textContent=({20:'عشرين',30:'ثلاثين'})[ALL.filter(q=>q.k!==null).length]||N(Q.length)};
+const good=a=>a.length===Q.length&&a.every((v,n)=>ok(Q[n],v));
+const isHer=(n,v)=>[].concat(KEY[n]).includes(v);
+let st={view:'start',n:0,a:[],done:false,own:false,name:''};
+const score=n=>Q[n].s?1-Math.abs(st.a[n]-KEY[n])/100:+isHer(n,st.a[n]);
+const hit=n=>score(n)>=(Q[n].s?.8:1);
+const label=(n,v)=>Array.isArray(v)?v.map(x=>Q[n].o[x]).join(' أو '):Q[n].s?(v<20?Q[n].s[0]:v>80?Q[n].s[1]:v<45?'أقرب إلى: '+Q[n].s[0]:v>55?'أقرب إلى: '+Q[n].s[1]:'بالنص تمامًا'):Q[n].o[v];
+const use=(i,x,y,s)=>`<use href="#${i}" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
+const pearl=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#pearl)"/>`;
+
+/* sound */
+let ac,on=true;
+function ding(fs){if(!on)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch{}}
+$('snd').onclick=()=>{on=!on;$('snd').setAttribute('aria-pressed',on);ding([660])};
+
+/* necklaces */
+function hero(){const s=$('hero'),w=s.clientWidth,h=s.clientHeight;if(!w)return;s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+const big=w>760,ids=big?['bow','shell','cherry','heart','star','moon','cup']:['bow','cherry','heart','star','moon'],m=ids.length,y=t=>h*(.08+.36*(1-(2*t-1)**2));let o='';
+const beads=Math.round(w/17);for(let k=0;k<=beads;k++){const t=k/beads;o+=pearl(t*w,y(t),k%4?6.5:9)}
+ids.forEach((i,k)=>{const t=(k+.5)/m,mid=k===(m-1)/2,z=mid?Math.min(h*.46,w*.36):Math.min(h*.27,w*.175),x=t*w,d=mid?10:k%2?34:16;
+o+=`<g class="sway charm" style="animation-delay:${-k*.9}s;${!mid&&k%2?'--a:#ffe9a3;--b:#e8a93c;--c:#fffbe8':''}"><path d="M${x} ${y(t)}V${y(t)+d+z*.14}" stroke="#ffc2d3" stroke-width="3"/>${use(i,x-z/2,y(t)+d,z)}</g>`});s.innerHTML=o}
+function strand(pop){const s=$('strand'),w=s.clientWidth;if(!w)return;const m=10,sm=w<500,off=sm?50:74,sag=sm?14:24,rows=Math.ceil(Q.length/m),z=Math.min(48,w/m*1.02),H=rows*off+sag+14;s.style.height=H+'px';s.setAttribute('viewBox',`0 0 ${w} ${H}`);const y=(t,row)=>6+row*off+sag*(1-(2*t-1)**2);let o='';
+for(let row=0;row<rows;row++)for(let k=0;k<=60;k++){const t=k/60;o+=pearl(t*w,y(t,row),w<500?2.6:4)}
+Q.forEach((q,n)=>{const row=Math.floor(n/m),t=1-(n%m+.5)/m,x=t*w,Y=y(t,row),c=n<st.a.length;
+o+=c?`<g class="charm ${st.own||hit(n)?'':'off'} ${n===pop?'pop':''}"><path d="M${x} ${Y}v9" stroke="#ffc2d3" stroke-width="2"/>${use(q.i,x-z/2,Y+6,z)}</g>`:`<circle cx="${x}" cy="${Y+17}" r="${n===st.n?9:6}" fill="${n===st.n?'#ffe17d':'#3d0414'}" stroke="#ffc2d3" stroke-width="2"/>`});s.innerHTML=o}
+const ro=new ResizeObserver(()=>{hero();strand()});ro.observe($('hero'));ro.observe($('strand'));
+
+/* screens */
+function show(v,focus=true){st.view=v;for(const i of['start','play','end','saved'])$(i).hidden=i!==v;$('draft').hidden=!PEND.length;if(focus){scrollTo(0,0);$(v).querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}}
+function begin(own){load(own);Object.assign(st,{n:0,a:[],done:false,own});ask()}
+function ask(){const q=Q[st.n],n=st.n;show('play',false);$('count').textContent=(st.own?'إجابات لملم، ':'')+N(n+1)+' من '+N(Q.length);$('q').textContent=q.t;$('say').innerHTML='';
+if(q.s){$('ans').innerHTML=`<div class="sl"><div class="track"><input type="range" id="rng" min="0" max="100" value="50" aria-label="${q.t}"></div><div class="ends"><span>${q.s[0]}</span><span>${q.s[1]}</span></div></div>`;
+const r=$('rng'),tx=()=>r.setAttribute('aria-valuetext',label(n,+r.value));r.oninput=tx;tx();$('say').innerHTML='<button class="go">ثبّت جوابي</button>';$('say').firstChild.onclick=()=>pick(+r.value)}
+else{$('ans').innerHTML=`<div class="opts ${q.o.length<4?'duel n'+q.o.length:''}">${q.o.map(o=>`<button>${o}</button>`).join('')}</div>`;[...$('ans').querySelectorAll('button')].forEach((b,k)=>b.onclick=()=>pick(k))}
+strand();scrollTo(0,0);$('q').focus({preventScroll:true})}
+function pick(v){if(st.done)return;st.a[st.n]=v;if(st.own){ding([587]);return next()}st.done=true;reveal(true)}
+function reveal(fresh){const n=st.n,q=Q[n],v=st.a[n],h=hit(n);
+if(q.s){const r=$('rng');r.value=v;r.disabled=true;const m=document.createElement('span');m.className='mark';m.textContent='لملم';m.style.right=`calc(20px + (100% - 40px) * ${KEY[n]/100})`;r.parentNode.append(m)}
+else[...$('ans').querySelectorAll('button')].forEach((b,k)=>{b.disabled=true;const me=k===v,her=isHer(n,k);b.classList.toggle('me',me);b.classList.toggle('her',her);if(me||her)b.insertAdjacentHTML('beforeend',`<small>${me&&her?'أنت ولملم':me?'أنت':'لملم'}</small>`)});
+const msg=q.s&&h?'قريبين مرة من بعض!':(h?YES:NOPE)[n%4];
+$('say').innerHTML=`<p>${msg}</p><button class="go">${n===Q.length-1?'ورّني النسبة':'اللي بعده'}</button>`;$('say').lastChild.onclick=next;strand(fresh?n:-1);if(fresh){$('say').lastChild.focus({preventScroll:true});$('say').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});ding(h?[659,784,1047]:[440,392])}}
+function next(){st.done=false;st.n++;if(st.n<Q.length)return ask();st.own?save():finish(true)}
+const total=()=>Math.round(Q.reduce((s,_,n)=>s+score(n),0)/Q.length*100);
+const cell=n=>`<li><svg class="charm ${hit(n)?'':'off'}" aria-hidden="true">${use(Q[n].i,0,0,38)}</svg><div>`;
+const report=()=>`نتيجتي في لعبة لملم${st.name?' ('+st.name+')':''}: ${N(total())}٪\n\nإجاباتي:\n`+Q.map((q,n)=>`${n+1}. ${q.s?st.a[n]+'/100':q.o[st.a[n]]}${hit(n)?' ♥':''}`).join('\n');
+function finish(fresh){const p=total(),t=TIERS.find(x=>p>=x[0]),hs=Q.map((_,n)=>n).filter(hit);show('end');
+const Z=Q.length>20?43:50,R=n=>n%2?140:177;let o='';for(let k=0;k<80;k++){const a=k/80*Math.PI*2;o+=pearl(200+158*Math.cos(a),200+158*Math.sin(a),k%4?4:6)}
+Q.forEach((q,n)=>{const a=-Math.PI/2-n/Q.length*Math.PI*2;o+=`<g class="charm ${hit(n)?'':'off'} ${fresh?'pop':''}" style="animation-delay:${n*.07}s;animation-fill-mode:backwards">${use(q.i,200+R(n)*Math.cos(a)-Z/2,200+R(n)*Math.sin(a)-Z/2,Z)}</g>`});
+o+=`<text id="pct" x="200" y="222" font-size="92" text-anchor="middle" direction="ltr">${N(p)}٪</text><text x="200" y="262" font-size="24" text-anchor="middle">${st.name?esc(st.name)+' و لملم':'أنت و لملم'}</text>`;
+$('ring').innerHTML=o;$('ring').setAttribute('aria-label',`نسبة التوافق ${N(p)}٪`);
+$('tier').textContent=t[1];$('why').textContent=t[2];
+$('hi').innerHTML=hs.slice(0,3).map(n=>cell(n)+`<span>اتفقتوا</span><b>${label(n,st.a[n])}</b></div></li>`).join('')||'<li style="display:block">ولا قطعة لمعت، يعني كل سالفة بينكم بتكون جديدة.</li>';
+$('all').innerHTML=Q.map((q,n)=>cell(n)+`<b>${q.t}</b><span>أنت: ${label(n,st.a[n])}<br>لملم: ${label(n,KEY[n])}</span></div></li>`).join('');
+const T=encodeURIComponent(report()),S=encodeURIComponent(`نتيجة توافقي مع لملم: ${N(p)}٪`),M='lamaa20144@gmail.com';
+$('gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${M}&su=${S}&body=${T}`;$('ml').href=`mailto:${M}?subject=${S}&body=${T}`;$('wa').href='https://wa.me/?text='+T;
+if(fresh){ding([523,659,784,1047]);if(!calm){const t0=performance.now();requestAnimationFrame(function f(x){const k=Math.min(1,Math.max(0,x-t0)/1500),e=$('pct');if(!e)return;e.textContent=N(Math.round(p*(1-(1-k)**3)))+'٪';if(k<1)requestAnimationFrame(f)});
+if(p>=45)for(let k=0;k<(innerWidth<600?14:26);k++){const e=document.createElement('div');e.className='fall charm';e.innerHTML=`<svg width="36" height="36">${use(Q[k%Q.length].i,0,0,36)}</svg>`;e.style.cssText=`left:${Math.random()*94}%;animation-duration:${2.5+Math.random()*2}s;animation-delay:${Math.random()}s`;e.onanimationend=()=>e.remove();document.body.append(e)}}}}
+function save(){const k={};PEND.forEach((q,n)=>k[q.i]=q.k=st.a[n]);try{localStorage.setItem('lamlam-key2',JSON.stringify(k))}catch{}$('code').textContent='LAMLAM2-'+st.a.join('-');show('saved');ding([523,659,784])}
+async function copy(b,txt){const old=b.dataset.t??=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent='انتسخ!'}catch{b.textContent='ما قدر ينسخ، حدده يدوي'}setTimeout(()=>b.textContent=old,1800)}
+
+$('who').oninput=e=>st.name=e.target.value.trim();
+$('yes').onclick=()=>{ding([523,784]);begin(false)};
+$('who').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('yes').click()};
+const nos=['لا، خايف','متأكد؟','لملم بتزعل','طيب سؤال واحد بس','خلاص استسلم، جاهز'];let no=0;
+$('no').onclick=()=>{if(no===nos.length-1){no=0;$('no').textContent=nos[0];return $('yes').click()}$('no').textContent=nos[++no];ding([330-no*20])};
+$('mine').onclick=()=>begin(true);
+$('again').onclick=$('home').onclick=()=>{st.own=false;load(false);show('start')};
+$('copy').onclick=()=>copy($('copy'),report());
+$('ccopy').onclick=()=>copy($('ccopy'),$('code').textContent);
+
+const hot=window.claude?.hot;hot?.snapshot(()=>st);
+function boot(d){load(!!d?.own);if(d?.view&&Array.isArray(d.a)){st={...st,...d};$('who').value=st.name||'';if(st.view==='play'&&st.n<Q.length){const dn=st.done;ask();if(dn)reveal(false);return}if(st.view==='end'&&good(st.a))return finish(false)}show('start',false)}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
